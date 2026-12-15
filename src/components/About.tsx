@@ -1,62 +1,96 @@
-import { Section } from '@/components/ui/section';
-import { SectionHeading } from '@/components/ui/section-heading';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { STUDIO_GAMES } from '@/data/isotopeData';
+import { Badge } from '@/components/ui/badge';
 
-const About = () => {
+interface AboutProps {
+  onOpenArt: (artId: string) => void;
+}
+
+const About = ({ onOpenArt }: AboutProps) => {
   return (
-    <Section id="about" background="about">
-      <div className="max-w-3xl mx-auto">
-        <SectionHeading title="About Us" />
-
-        <div className="space-y-8 text-base md:text-lg text-muted-foreground leading-relaxed">
-          <p>
-            Welcome to{' '}
-            <span className="text-primary font-medium">Pale Thread Games</span>,
-            an indie game development studio passionate about creating engaging and challenging
-            gaming experiences.
+    <section
+      id="studio"
+      className="relative py-24 md:py-32 section-bg-about border-t border-border/50 overflow-hidden"
+    >
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="max-w-2xl mb-12">
+          <p className="font-mono text-xs uppercase tracking-[0.25em] text-primary mb-2">
+            Pale Thread Games
           </p>
-
-          <p>
-            We specialize in two beloved genres that have captured the hearts of gamers worldwide:
-          </p>
-
-          <div className="grid md:grid-cols-2 gap-10 mt-12">
-            <Card className="p-8 md:p-10 border-border bg-card transition-colors duration-200 hover:border-primary/30">
-              <CardHeader>
-                <CardTitle className="text-foreground">Roguelikes</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-muted-foreground leading-relaxed">
-                  Procedurally generated worlds where every playthrough offers a fresh challenge.
-                  Death is not the end—it's a new beginning with new possibilities.
-                </p>
-              </CardContent>
-            </Card>
-
-            <Card className="p-8 md:p-10 border-border bg-card transition-colors duration-200 hover:border-primary/30">
-              <CardHeader>
-                <CardTitle className="text-foreground">Metroidvanias</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-muted-foreground leading-relaxed">
-                  Exploration-driven adventures in interconnected worlds. Unlock new abilities,
-                  discover hidden paths, and piece together the mysteries of our carefully crafted environments.
-                </p>
-              </CardContent>
-            </Card>
-          </div>
-
-          <p className="mt-12">
-            Our mission is to blend the best of both worlds—creating games that reward exploration
-            and skill while offering the replayability and unpredictability that keep players coming back.
-          </p>
-
-          <p className="text-primary font-medium">
-            Stay tuned for our upcoming releases. The adventure is just beginning.
+          <h2 className="text-foreground mb-4">Our Projects</h2>
+          <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
+            An independent studio crafting atmospheric metroidvanias and replayable roguelikes.
           </p>
         </div>
+
+        <div id="games" className="grid lg:grid-cols-12 gap-6 scroll-mt-24">
+          {STUDIO_GAMES.map((game) =>
+            game.featured ? (
+              <button
+                key={game.id}
+                type="button"
+                onClick={() => onOpenArt('hero-keyart')}
+                className="lg:col-span-7 group relative overflow-hidden rounded-2xl border border-border/80 bg-card text-left transition-all duration-500 hover:border-primary/50 hover:shadow-[0_20px_50px_-20px_rgba(34,211,238,0.28)]"
+              >
+                <div className="aspect-video w-full overflow-hidden">
+                  <img
+                    src={game.image}
+                    alt={`${game.title} key art`}
+                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                  />
+                </div>
+                <div className="absolute inset-0 bg-gradient-to-t from-background/95 via-background/30 to-transparent" />
+                <div className="absolute top-4 left-4 flex flex-wrap gap-2">
+                  {game.genre.map((g) => (
+                    <Badge
+                      key={g}
+                      className="bg-background/75 backdrop-blur-md border-primary/35 text-primary font-mono text-[10px] uppercase"
+                    >
+                      {g}
+                    </Badge>
+                  ))}
+                </div>
+                <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-7">
+                  <h3 className="font-display text-2xl sm:text-3xl font-bold text-foreground mb-1">
+                    {game.title}
+                  </h3>
+                  <p className="text-sm text-foreground/80 max-w-lg leading-relaxed">
+                    {game.description}
+                  </p>
+                </div>
+              </button>
+            ) : (
+              <div
+                key={game.id}
+                className="lg:col-span-5 card-industrial rounded-2xl p-6 sm:p-8 flex flex-col justify-between border border-border/80 bg-industrial-grid"
+              >
+                <div>
+                  <div className="flex flex-wrap gap-2 mb-6">
+                    {game.genre.map((g) => (
+                      <Badge key={g} variant="outline" className="font-mono text-[10px] uppercase">
+                        {g}
+                      </Badge>
+                    ))}
+                  </div>
+                  <p className="font-mono text-xs uppercase tracking-[0.22em] text-muted-foreground mb-2">
+                    In Prototyping
+                  </p>
+                  <h3 className="font-display text-2xl font-bold text-foreground mb-3">
+                    {game.title}
+                  </h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                    {game.description}
+                  </p>
+                </div>
+
+                <p className="font-mono text-xs uppercase tracking-widest text-primary/80 pt-8 border-t border-border/60 mt-8">
+                  First look coming soon
+                </p>
+              </div>
+            )
+          )}
+        </div>
       </div>
-    </Section>
+    </section>
   );
 };
 

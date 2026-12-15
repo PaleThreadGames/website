@@ -7,9 +7,9 @@ const Header = () => {
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
+      setIsScrolled(window.scrollY > 24);
     };
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -22,37 +22,40 @@ const Header = () => {
   };
 
   const navLinks = [
-    { id: 'about', label: 'About' },
-    { id: 'games', label: 'Games' },
+    { id: 'isotope', label: 'Isotope' },
+    { id: 'world', label: 'World' },
+    { id: 'gallery', label: 'Gallery' },
+    { id: 'studio', label: 'Studio' },
     { id: 'contact', label: 'Contact' },
   ];
 
   return (
     <header
       className={cn(
-        'fixed top-0 left-0 right-0 z-50 transition-colors duration-200',
-        isScrolled
-          ? 'bg-background/80 backdrop-blur-md border-b border-border'
-          : 'bg-transparent'
+        'fixed top-0 left-0 right-0 z-50 transition-all duration-300',
+        isScrolled || isMenuOpen
+          ? 'bg-background/80 backdrop-blur-xl border-b border-border/70'
+          : 'bg-gradient-to-b from-background/75 via-background/25 to-transparent'
       )}
     >
       <nav className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 md:h-20">
-          <div className="flex-shrink-0">
-            <button
-              onClick={() => scrollToSection('hero')}
-              className="text-xl md:text-2xl font-semibold text-foreground hover:text-primary transition-colors duration-200"
-            >
+          <button
+            onClick={() => scrollToSection('hero')}
+            className="group flex items-center gap-3 text-left focus-visible:rounded-md"
+          >
+            <span className="h-2 w-2 rounded-full bg-primary shadow-[0_0_10px_#22d3ee] transition-transform duration-300 group-hover:scale-125" />
+            <span className="font-display text-base md:text-lg font-bold tracking-[0.14em] uppercase text-foreground">
               Pale <span className="text-primary">Thread</span> Games
-            </button>
-          </div>
+            </span>
+          </button>
 
-          <div className="hidden md:flex md:items-center md:gap-10">
+          <div className="hidden md:flex md:items-center md:gap-8">
             {navLinks.map((link) => (
               <button
                 key={link.id}
                 onClick={() => scrollToSection(link.id)}
-                className="text-muted-foreground hover:text-foreground transition-colors duration-200 font-medium"
+                className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors duration-200"
               >
                 {link.label}
               </button>
@@ -62,12 +65,12 @@ const Header = () => {
           <div className="md:hidden">
             <button
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="text-muted-foreground hover:text-foreground transition-colors duration-200 p-2"
+              className="rounded-md border border-border bg-card/70 p-2 text-muted-foreground hover:text-foreground transition-colors duration-200"
               aria-label="Toggle menu"
               aria-expanded={isMenuOpen}
             >
               <svg
-                className="w-6 h-6"
+                className="w-5 h-5"
                 fill="none"
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -86,13 +89,13 @@ const Header = () => {
         </div>
 
         {isMenuOpen && (
-          <div className="md:hidden pb-6">
-            <div className="flex flex-col gap-4 pt-4">
+          <div className="md:hidden pb-5 border-t border-border/60">
+            <div className="flex flex-col gap-2 pt-3">
               {navLinks.map((link) => (
                 <button
                   key={link.id}
                   onClick={() => scrollToSection(link.id)}
-                  className="text-muted-foreground hover:text-foreground transition-colors duration-200 text-left font-medium"
+                  className="rounded-md px-3 py-2 text-left text-sm font-medium text-muted-foreground hover:bg-primary/10 hover:text-foreground transition-colors duration-200"
                 >
                   {link.label}
                 </button>
