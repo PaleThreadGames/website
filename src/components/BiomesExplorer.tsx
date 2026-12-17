@@ -24,7 +24,7 @@ const BiomesExplorer = ({ onOpenArt }: BiomesExplorerProps) => {
             <h2 className="text-foreground">Into the Quiet</h2>
           </div>
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
-            03 Zones // Select to Preview
+            0{WORLD_BIOMES.length} Zones // Select to Preview
           </p>
         </div>
 
@@ -68,8 +68,8 @@ const BiomesExplorer = ({ onOpenArt }: BiomesExplorerProps) => {
           </div>
         </div>
 
-        {/* Minimal Widescreen Thumbnail Selector */}
-        <div className="grid grid-cols-3 gap-3 sm:gap-5">
+        {/* 6-Zone Widescreen Thumbnail Selector */}
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
           {WORLD_BIOMES.map((biome) => {
             const isSelected = biome.id === activeBiome.id;
             return (
@@ -88,16 +88,17 @@ const BiomesExplorer = ({ onOpenArt }: BiomesExplorerProps) => {
                   <img
                     src={biome.src}
                     alt={biome.name}
+                    loading="lazy"
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                 </div>
-                <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/20 to-transparent" />
-                <div className="absolute bottom-0 left-0 right-0 p-3 sm:p-4">
+                <div className="absolute inset-0 bg-gradient-to-t from-background/95 via-background/25 to-transparent" />
+                <div className="absolute bottom-0 left-0 right-0 p-2.5 sm:p-3">
                   <span className="font-mono text-[10px] uppercase tracking-widest text-primary block">
                     {biome.code}
                   </span>
-                  <p className="font-display text-xs sm:text-base font-semibold text-foreground truncate">
-                    {biome.name}
+                  <p className="font-display text-xs font-semibold text-foreground truncate">
+                    {biome.name.replace(/^The /, '')}
                   </p>
                 </div>
               </button>

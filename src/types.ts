@@ -9,10 +9,13 @@ export interface Game {
   featured?: boolean;
 }
 
+export type ConceptArtGroup = 'world' | 'creatures' | 'vessel';
+
 export interface ConceptArtItem {
   id: string;
   title: string;
   category: string;
+  group: ConceptArtGroup;
   caption: string;
   src: string;
   alt: string;

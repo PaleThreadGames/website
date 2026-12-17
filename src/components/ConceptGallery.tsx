@@ -1,46 +1,87 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { CONCEPT_ART } from '@/data/isotopeData';
-import { ConceptArtItem } from '@/types';
+import { ConceptArtGroup, ConceptArtItem } from '@/types';
 import { cn } from '@/lib/utils';
 
 interface ConceptGalleryProps {
   onOpenArt: (artId: string) => void;
 }
 
+type GalleryFilter = 'all' | ConceptArtGroup;
+
+const FILTERS: { id: GalleryFilter; label: string }[] = [
+  { id: 'all', label: 'All' },
+  { id: 'world', label: 'World' },
+  { id: 'creatures', label: 'Creatures & Bosses' },
+  { id: 'vessel', label: 'Vessel & Action' },
+];
+
 export const ConceptGallery = ({ onOpenArt }: ConceptGalleryProps) => {
+  const [activeFilter, setActiveFilter] = useState<GalleryFilter>('all');
+
+  const visiblePlates =
+    activeFilter === 'all'
+      ? CONCEPT_ART
+      : CONCEPT_ART.filter((item) => item.group === activeFilter);
+
   return (
     <section
       id="gallery"
       className="relative py-24 md:py-32 bg-background border-t border-border/50 overflow-hidden"
     >
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
           <div>
             <p className="font-mono text-xs uppercase tracking-[0.25em] text-primary mb-2">
-              Concept Art
+              Concept Art // {CONCEPT_ART.length} Plates
             </p>
             <h2 className="text-foreground">Visual Archive</h2>
           </div>
-          <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
-            Click any plate for full 2K view
-          </p>
+
+          {/* Clean Filter Tabs */}
+          <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter concept art">
+            {FILTERS.map((filter) => {
+              const selected = activeFilter === filter.id;
+              const count =
+                filter.id === 'all'
+                  ? CONCEPT_ART.length
+                  : CONCEPT_ART.filter((p) => p.group === filter.id).length;
+              return (
+                <button
+                  key={filter.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={selected}
+                  onClick={() => setActiveFilter(filter.id)}
+                  className={cn(
+                    'rounded-full border px-3.5 py-1.5 font-mono text-xs uppercase tracking-wider transition-all duration-200',
+                    selected
+                      ? 'border-primary bg-primary/15 text-primary shadow-[0_0_18px_-6px_rgba(34,211,238,0.5)]'
+                      : 'border-border bg-card/50 text-muted-foreground hover:border-primary/40 hover:text-foreground'
+                  )}
+                >
+                  {filter.label} <span className="opacity-60 ml-1">{count}</span>
+                </button>
+              );
+            })}
+          </div>
         </div>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {CONCEPT_ART.map((piece, idx) => (
+          {visiblePlates.map((piece, idx) => (
             <button
               key={piece.id}
               type="button"
               onClick={() => onOpenArt(piece.id)}
               className={cn(
                 'group relative overflow-hidden rounded-xl border border-border/80 bg-card text-left transition-all duration-500 hover:border-primary/50 hover:shadow-[0_20px_50px_-20px_rgba(34,211,238,0.3)]',
-                idx === 0 && 'md:col-span-2 lg:col-span-2'
+                idx === 0 && activeFilter === 'all' && 'md:col-span-2 lg:col-span-2'
               )}
             >
               <div
                 className={cn(
                   'w-full overflow-hidden',
-                  idx === 0 ? 'aspect-video lg:aspect-[21/10]' : 'aspect-video'
+                  idx === 0 && activeFilter === 'all' ? 'aspect-video lg:aspect-[21/10]' : 'aspect-video'
                 )}
               >
                 <img
